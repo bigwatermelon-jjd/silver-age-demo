@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员面板 - 银龄益栈</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <h1>管理员面板</h1>
+    <p>欢迎，管理员 <span id="currentUser"></span></p>
+
+    <div style="margin:30px 0;">
+        <h2>当前系统状态（模拟）</h2>
+        <p>待处理需求： <strong id="pendingDemands">0</strong> 条</p>
+        <p>注册志愿者： <strong>12</strong> 人</p>
+        <p>今日积分发放： <strong>230</strong> 分</p>
+    </div>
+
+    <button class="btn" onclick="alert('功能开发中...')">查看所有需求</button>
+    <button class="btn" onclick="alert('功能开发中...')">管理志愿者</button>
+    <button class="btn" onclick="logout()">退出登录</button>
+
+    <script>
+        // 显示当前用户名
+        document.getElementById("currentUser").textContent = localStorage.getItem("currentUser") || "管理员";
+        // 模拟待处理需求数量
+        document.getElementById("pendingDemands").textContent = getDemands().length;
+    </script>
+</body>
+</html>

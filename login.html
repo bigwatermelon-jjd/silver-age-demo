@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银龄益栈 - 登录</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #fffaf0 0%, #fff0e0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,140,0,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        h1 {
+            color: #ff8c00;
+            font-size: 42px;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 24px;
+            color: #555;
+            margin: 20px 0 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 24px;
+            border: 2px solid #ffcc99;
+            border-radius: 12px;
+            box-sizing: border-box;
+            transition: all 0.3s;
+            background: #fffaf5;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #ff8c00;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,140,0,0.15);
+        }
+
+        .btn {
+            margin-top: 40px;
+            width: 100%;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff8c00, #ffaa44);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(255,140,0,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(255,140,0,0.5);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 22px;
+            margin: 20px 0;
+            min-height: 28px;
+        }
+
+        .test-info {
+            margin-top: 50px;
+            font-size: 22px;
+            color: #666;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed #ffcc99;
+        }
+
+        .test-info strong {
+            color: #ff8c00;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 40px 25px;
+            }
+            h1 { font-size: 36px; }
+            .btn { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h1>银龄益栈 登录</h1>
+    
+    <label for="username">用户名</label>
+    <input type="text" id="username" placeholder="请输入用户名" autocomplete="off">
+
+    <label for="password">密码</label>
+    <input type="password" id="password" placeholder="请输入密码">
+
+    <label for="role">身份</label>
+    <select id="role">
+        <option value="">请选择身份</option>
+        <option value="elderly">老人</option>
+        <option value="volunteer">志愿者</option>
+        <option value="admin">管理员</option>
+    </select>
+
+    <button class="btn" onclick="login()">立即登录</button>
+
+    <p id="errorMsg" class="error"></p>
+
+    <div class="test-info">
+        测试账号（直接复制使用）：<br>
+        <strong>老人</strong>： user1 / 123<br>
+        <strong>志愿者</strong>： vol1 / 456<br>
+        <strong>管理员</strong>： admin / 999
+    </div>
+</div>
+
+</body>
+</html>
